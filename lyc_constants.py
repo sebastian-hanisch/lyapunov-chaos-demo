@@ -65,7 +65,7 @@ PRESET_HELP = {
     "r = 3,9": "Alle Experimente bei r = 3,9 (λ ≈ 0,4960): Horizont, Zweibahn-Verfahren; Experiment 1 zeigt das ganze λ(r)-Diagramm. Alle anderen Regler stehen auf ihrer Voreinstellung.",
     "r = 4: ln 2": "r = 4, der Zielfall: λ = ln 2 = 0,6931 exakt (Konjugation mit der Zeltabbildung), der Schätzfehler fällt wie 1/N, ein zehnmal kleinerer Anfangsfehler kostet ln(10)/ln 2 = 3,3 Schritte.",
     "r = 3,83: Fenster": "r = 3,83 im Periode-3-Fenster (λ = −0,3697 aus dem Zyklus-Multiplikator); Experiment 1 zoomt auf r von 3,80 bis 3,87.",
-    "r = 3,2: stabil": "r = 3,2 mit dem stabilen 2-Zyklus: λ = ½·ln(4 + 2r − r²) = −0,9163; der Horizont ist unendlich (kleine Fehler schrumpfen).",
+    "r = 3,2: stabil": "r = 3,2 mit dem stabilen 2-Zyklus: λ = ½·ln|4 + 2r − r²| = −0,9163; der Horizont ist unendlich (kleine Fehler schrumpfen).",
     "r = 3,7": "r = 3,7: chaotisch; Horizont und Zweibahn-Verfahren hier gerechnet (λ(3,7) wird in der App aus der Bahn geschätzt).",
 }
 DEFAULT_PRESET = "r = 3,9"

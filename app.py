@@ -303,7 +303,7 @@ with st.expander("📐 Mathematische Formulierung"):
     # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/vorhersagehorizont-erklaert.json, nicht von Hand ändern)
     st.markdown(
         r"""
-**Lesehilfe.** Gegeben ist die logistische Abbildung $f(x) = r\,x\,(1-x)$ auf $[0,1]$ mit $f'(x) = r(1-2x)$ und ein Startwert $x_0$; gesucht ist die mittlere Wachstumsrate kleiner Fehler (der Lyapunov-Exponent) und die Zeit, nach der ein Anfangsfehler die Vorhersage unbrauchbar macht. Das Modell ist vollständig für diese Abbildung und die fünf Experimente (Float64-Rechnung, der Horizont mit 130 Dezimalstellen); für andere Systeme folgt aus ihm nichts.
+**Lesehilfe.** Gegeben ist die logistische Abbildung $f(x) = r\,x\,(1-x)$ auf $[0,1]$ mit $f'(x) = r(1-2x)$ und ein Startwert $x_0$; gesucht ist die mittlere Wachstumsrate kleiner Fehler (der Lyapunov-Exponent) und die Zeit, nach der ein Anfangsfehler die Vorhersage unbrauchbar macht. Die Angaben gelten für diese Abbildung und die fünf Experimente (Float64-Rechnung, der Horizont mit 130 Dezimalstellen); für andere Systeme folgt aus ihnen nichts.
 
 | Symbol | Bedeutung |
 |---|---|
@@ -320,35 +320,23 @@ with st.expander("📐 Mathematische Formulierung"):
     # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
-**Lesehilfe.** Gegeben ist die logistische Abbildung $f(x) = r\,x\,(1-x)$ auf $[0,1]$ mit $f'(x) = r(1-2x)$ und ein Startwert $x_0$; gesucht ist die mittlere Wachstumsrate kleiner Fehler (der Lyapunov-Exponent) und die Zeit, nach der ein Anfangsfehler die Vorhersage unbrauchbar macht.
-Das Modell ist vollständig für diese Abbildung und die fünf Experimente (Float64-Rechnung, der Horizont mit 130 Dezimalstellen); für andere Systeme folgt aus ihm nichts.
-
-| Symbol | Bedeutung |
-|---|---|
-| $\lambda$ | Lyapunov-Exponent, mittlere Wachstumsrate kleiner Fehler je Schritt |
-| $\lambda_N$ | Schätzung aus einer Bahn der Länge $N$ |
-| $\delta_0$ | Anfangsfehler (Abstand zweier Bahnen bei $k = 0$) |
-| $\varepsilon$ | Toleranz, ab der die Vorhersage als falsch gilt |
-| $T(\theta)$ | Zeltabbildung $1 - \lvert 1 - 2\theta \rvert$ |
-| $d_0$ | Rücksetzabstand des Zweibahn-Verfahrens |
-
 **Exponent und Schätzung.** Für kleine Fehler gilt $\delta_k \approx \delta_0\, e^{\lambda k}$, mit
 
 $$\lambda = \lim_{N\to\infty} \frac1N \sum_{i=0}^{N-1} \ln \lvert f'(x_i) \rvert , \qquad \lambda_N = \frac1N \sum_{i=0}^{N-1} \ln \lvert f'(x_i) \rvert .$$
 
-Bei stabilen Zyklen der Länge $p$ ist $\lambda = \frac1p \ln \lvert \prod_{j} f'(x_j) \rvert$ (Fixpunkt: $\ln\lvert 2 - r\rvert$; 2-Zyklus: $\tfrac12 \ln(4 + 2r - r^2)$).
+Bei stabilen Zyklen der Länge $p$ ist $\lambda = \frac1p \ln \lvert \prod_{j} f'(x_j) \rvert$ (Fixpunkt: $\ln\lvert 2 - r\rvert$; 2-Zyklus: $\tfrac12 \ln \lvert 4 + 2r - r^2 \rvert$; die Betragsstriche sind nötig, weil $4 + 2r - r^2$ für $r > 1 + \sqrt5$ negativ ist).
 
 **Vorhersagehorizont.** Wächst der Abstand wie $\delta_0 e^{\lambda n}$, ist er bei der Toleranz $\varepsilon$ erreicht nach
 
 $$n \approx \frac{\ln(\varepsilon / \delta_0)}{\lambda} ;$$
 
-ein zehnmal kleineres $\delta_0$ kauft $\ln(10)/\lambda$ Schritte ($3{,}3$ bei $r = 4$). Die Formel gilt im Mittel über Startwerte, denn der Faktor $\lvert f' \rvert$ hängt von $x$ ab.
+ein zehnmal kleineres $\delta_0$ kauft $\ln(10)/\lambda$ Schritte ($3{,}3$ bei $r = 4$). Die Formel ist eine Näherung, denn der Faktor $\lvert f' \rvert$ hängt von $x$ ab: Die Horizonte streuen über die Startwerte, und der vorgerechnete mittlere Horizont liegt in allen zwölf Fällen ($r = 4$ und $3{,}9$, sechs $\delta_0$, Toleranz $0{,}1$, 100 Starts) um $0{,}10$ bis $1{,}80$ Schritte über dem Wert der Formel.
 
 **r = 4.** Mit $x = \sin^2(\pi\theta/2)$ wird $f$ zur Zeltabbildung $T$:
 
 $$f(x) = 4\sin^2\!\Big(\tfrac{\pi\theta}{2}\Big)\cos^2\!\Big(\tfrac{\pi\theta}{2}\Big) = \sin^2(\pi\theta) = \sin^2\!\Big(\tfrac{\pi\, T(\theta)}{2}\Big) \quad (\theta \le \tfrac12),$$
 
-also $\lvert T' \rvert = 2$ und $\lambda = \ln 2$. Wegen $1 - f(x) = (1-2x)^2$ gilt $\lvert f'(x) \rvert = 2\sqrt{f(x)(1-f(x))}\,/\sqrt{x(1-x)}$ und damit die Teleskopsumme
+also $\lvert T' \rvert = 2$ und $\lambda = \ln 2$. Das gilt nicht für jeden Start: $x_0 = 0$ bleibt $0$, dort ist $\lambda = \ln \lvert f'(0) \rvert = \ln 4$. Wegen $1 - f(x) = (1-2x)^2$ gilt $\lvert f'(x) \rvert = 2\sqrt{f(x)(1-f(x))}\,/\sqrt{x(1-x)}$ und damit die Teleskopsumme
 
 $$\sum_{i=0}^{N-1} \ln\lvert f'(x_i)\rvert = N \ln 2 + \tfrac12 \ln\big(x_N(1-x_N)\big) - \tfrac12 \ln\big(x_0(1-x_0)\big),$$
 
@@ -358,7 +346,7 @@ Der Fehler fällt deshalb wie $1/N$ (solange $x_N$ nicht an $0$ oder $1$ liegt);
 
 **Zweibahn-Verfahren (Benettin).** Nach jedem Schritt wird die zweite Bahn auf den Abstand $d_0$ zurückgesetzt, $y \leftarrow x + d_0\,(y - x)/\lvert y - x \rvert$, und $\lambda \approx \frac1N \sum_k \ln(\lvert y_k - x_k \rvert / d_0)$.
 
-**Literatur.** Das Zweibahn-Verfahren nach Benettin und Wolf und der Lyapunov-Exponent sind Lehrbuchwissen und hier aus dem Gedächtnis genannt, nicht anhand einer Quelle geprüft; die Tests prüfen die Formeln gegen unabhängige Rechnungen.
+**Literatur** (gelesen): Ch. Skokos, *The Lyapunov Characteristic Exponents and their computation*, [arXiv:0811.0882](https://arxiv.org/abs/0811.0882), Abschnitt 5: Der größte Exponent ist der Grenzwert des Mittels der logarithmierten Streckfaktoren längs der Bahn. Ihn aus zwei benachbarten Bahnen mit Zurücksetzen zu schätzen, war nach Abschnitt 5.2 das anfängliche Vorgehen (unter anderem Benettin, Galgani und Strelcyn 1976, zitiert nach Skokos); später rechnete man meist mit der linearisierten Abbildung, hier also mit der Ableitung, weil das verlässlicher und schneller ist. Die Formeln prüfen die Tests gegen unabhängige Rechnungen.
         """
     )
 

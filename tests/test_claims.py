@@ -167,3 +167,22 @@ def test_claim_two_orbit_recomputed_for_d0_1e9_and_1e12():
         assert int(np.sum(np.isfinite(zw))) == finite, d0
     zw9 = A.lyapunov_two_orbit(3.9, x0, 1e-9, n)
     assert float(np.max(np.abs(zw9 - der))) == pytest.approx(F["zweibahn"]["3.9"]["zeilen"]["1e-09"]["max_abw"], rel=1e-9)
+
+
+def test_claim_non_finite_two_orbit_results_come_from_distance_zero():
+    """README: die nicht endlichen Zweibahn-Ergebnisse bei d0 = 1e-12 sind genau die Starts, bei denen der Abstand beider Bahnen einmal 0 wird."""
+    x0 = A.start_values(41, 20)
+    for r, count in ((3.9, 14), (4.0, 12)):
+        x = np.array(x0)
+        y = x + 1e-12
+        zero = np.zeros(len(x), dtype=bool)
+        with np.errstate(all="ignore"):
+            for _ in range(100_000):
+                x = r * x * (1.0 - x)
+                y = r * y * (1.0 - y)
+                d = np.abs(y - x)
+                zero |= d == 0
+                y = x + (y - x) / d * 1e-12
+        non_finite = ~np.isfinite(A.lyapunov_two_orbit(r, x0, 1e-12, 100_000))
+        assert np.array_equal(non_finite, zero)
+        assert int(non_finite.sum()) == count
